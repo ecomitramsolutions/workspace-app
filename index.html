@@ -67,6 +67,9 @@
       if (!navigator.onLine) { document.getElementById('offline').style.display = 'flex'; hideSplash(); }
       frame.addEventListener('load', function () { setTimeout(hideSplash, 600); });
       setTimeout(hideSplash, 12000); // never keep the splash forever
+      if (!cfg.url || /\/dev(\?|$)/.test(cfg.url)) { // safety: the owner-only /dev link never works inside the app
+        document.getElementById('offline').style.display = 'flex'; hideSplash(); return;
+      }
       frame.src = cfg.url;
       window.addEventListener('offline', function () { document.getElementById('offline').style.display = 'flex'; });
       window.addEventListener('online', function () { document.getElementById('offline').style.display = 'none'; });

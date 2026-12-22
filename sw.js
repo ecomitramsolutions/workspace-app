@@ -1,6 +1,6 @@
 // Small service worker: makes the app installable and keeps the shell (logo, splash, offline screen)
 // available offline. The Workspace itself always loads live from Google - nothing of it is cached here.
-const CACHE = 'workspace-shell-v2';
+const CACHE = 'workspace-shell-v3';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/logo-wide.png', 'icons/favicon.png'];
 
 self.addEventListener('install', (e) => {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(e.request, { cache: 'no-store' }).then((res) => { // never use a stale browser copy (settings must be current)
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;
