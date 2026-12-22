@@ -48,9 +48,15 @@
   <iframe id="app" title="Ecomitram Workspace"
           allow="camera *; geolocation *; microphone *; clipboard-read *; clipboard-write *; fullscreen *"
           allowfullscreen></iframe>
-  <script src="config.js"></script>
   <script>
+    // Always read the latest config.js (GitHub caches files ~10 min); offline, the service worker serves the saved copy.
     (function () {
+      var s = document.createElement('script');
+      s.src = 'config.js?t=' + Date.now();
+      s.onload = s.onerror = function () { start(); };
+      document.head.appendChild(s);
+    })();
+    function start() {
       var cfg = window.WORKSPACE_APP || {};
       var frame = document.getElementById('app');
       var splash = document.getElementById('splash');
@@ -65,9 +71,9 @@
       window.addEventListener('offline', function () { document.getElementById('offline').style.display = 'flex'; });
       window.addEventListener('online', function () { document.getElementById('offline').style.display = 'none'; });
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+        navigator.serviceWorker.register('sw.js').catch(function () {});
       }
-    })();
+    }
   </script>
 </body>
 </html>
