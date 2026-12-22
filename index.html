@@ -70,6 +70,12 @@
       if (!cfg.url || /\/dev(\?|$)/.test(cfg.url)) { // safety: the owner-only /dev link never works inside the app
         document.getElementById('offline').style.display = 'flex'; hideSplash(); return;
       }
+      if (cfg.mode !== 'frame') {
+        // 22 Dec 2026: open the Workspace directly (Google blocks it inside a frame on many phones).
+        // replace() keeps the back button from returning to this splash page.
+        setTimeout(function () { location.replace(cfg.url); }, 700);
+        return;
+      }
       frame.src = cfg.url;
       window.addEventListener('offline', function () { document.getElementById('offline').style.display = 'flex'; });
       window.addEventListener('online', function () { document.getElementById('offline').style.display = 'none'; });
